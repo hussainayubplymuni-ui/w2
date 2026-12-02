@@ -118,4 +118,44 @@ public:
     }
 };
 
+int main() {
+
+    Car car;
+    Bike bike;
+    Truck truck;
+
+    Vehicle* vehicles[3] = {&car, &bike, &truck};
+
+    // Input vehicle information
+    for (int i = 0; i < 3; i++) {
+        cout << "\n------ Enter Vehicle Information ------\n";
+        vehicles[i]->inputData();
+    }
+
+    // Display vehicle information
+    for (int i = 0; i < 3; i++) {
+        cout << "\n------ Vehicle Information ------\n";
+        vehicles[i]->display();
+    }
+
+    // Calculate individual and total tax
+    double totalTax = 0;
+
+    cout << "\n------ Vehicle Tax Details ------\n";
+
+    for (int i = 0; i < 3; i++) {
+        double tax = vehicles[i]->calculateTax();
+
+        cout << "Vehicle " << i + 1
+             << " Tax: " << tax << endl;
+
+        totalTax += tax;
+    }
+
+    cout << "\nTotal Tax: " << totalTax << endl;
+
+    return 0;
+}
+
+
 
