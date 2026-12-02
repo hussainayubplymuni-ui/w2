@@ -95,5 +95,27 @@ public:
     }
 };
 
+class Truck : public Vehicle {
+private:
+    int loadCapacity;
+
+public:
+    void inputData() override {
+        Vehicle::inputData();
+
+        cout << "Enter Load Capacity: ";
+        cin >> loadCapacity;
+    }
+
+    void display() override {
+        Vehicle::display();
+
+        cout << "Load Capacity: " << loadCapacity << endl;
+    }
+
+    double calculateTax() override {
+        return 100 * loadCapacity;
+    }
+};
 
 
