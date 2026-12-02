@@ -72,3 +72,28 @@ public:
     }
 };
 
+class Bike : public Vehicle {
+private:
+    int engineCC;
+
+public:
+    void inputData() override {
+        Vehicle::inputData();
+
+        cout << "Enter Engine CC: ";
+        cin >> engineCC;
+    }
+
+    void display() override {
+        Vehicle::display();
+
+        cout << "Engine CC: " << engineCC << endl;
+    }
+
+    double calculateTax() override {
+        return 20 * engineCC;
+    }
+};
+
+
+
