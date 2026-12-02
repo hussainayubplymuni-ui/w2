@@ -49,3 +49,26 @@ public:
         return 5000 + (500 * numDoor);
     }
 };
+class ToyotaCar : public Car {
+private:
+    string trimLevel;
+
+public:
+    void inputData() override {
+        Car::inputData();
+
+        cout << "Enter Trim Level: ";
+        cin >> trimLevel;
+    }
+
+    void display() override {
+        Car::display();
+
+        cout << "Trim Level: " << trimLevel << endl;
+    }
+
+    double calculateTax() override {
+        return Car::calculateTax();
+    }
+};
+
