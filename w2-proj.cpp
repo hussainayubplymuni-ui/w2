@@ -27,5 +27,25 @@ public:
 
     virtual ~Vehicle() {}
 };
+class Car : public Vehicle {
+private:
+    int numDoor;
 
-           
+public:
+    void inputData() override {
+        Vehicle::inputData();
+
+        cout << "Enter Number of Doors: ";
+        cin >> numDoor;
+    }
+
+    void display() override {
+        Vehicle::display();
+
+        cout << "Doors: " << numDoor << endl;
+    }
+
+    double calculateTax() override {
+        return 5000 + (500 * numDoor);
+    }
+};
