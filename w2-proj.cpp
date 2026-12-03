@@ -221,5 +221,37 @@ void runFP() {
         cin >> v.extra;
         vehicles.push_back(v);
     }
+    // map - work out tax for every vehicle
+    vector<double> taxes;
+    transform(vehicles.begin(), vehicles.end(), back_inserter(taxes),
+              [](const VehicleData& v) {
+                  if (v.type == "Car")
+                      return carTax(v.extra);
+                  else if (v.type == "Bike")
+                      return bikeTax(v.extra);
+                  else
+                      return truckTax(v.extra);
+              });
+
+    cout << "\n----- Tax for each vehicle -----\n";
+    for (size_t i = 0; i < taxes.size(); i++) {
+        cout << "Vehicle " << i + 1 << " (" << vehicles[i].type << "): "
+             << taxes[i] << endl;
+    }
+
+    // reduce - add all taxes together
+    double total = accumulate(taxes.begin(), taxes.end(), 0.0);
+    cout << "\nTotal tax: " << total << endl;
+
+    // filter - keep only taxes over 10000
+    vector<double> bigTaxes;
+    copy_if(taxes.begin(), taxes.end(), back_inserter(bigTaxes),
+            [](double t) { return t > 10000; });
+
+    cout << "\nTaxes over 10000:\n";
+    for (double t : bigTaxes) {
+        cout << t << endl;
+    }
+}
 
 
