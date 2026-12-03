@@ -1,5 +1,8 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <algorithm>
+#include <numeric>
 using namespace std;
 class Vehicle {
 private:
