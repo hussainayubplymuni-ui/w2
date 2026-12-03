@@ -159,3 +159,32 @@ int main() {
     runOOP();
     return 0;
 }
+
+
+
+
+// ================= FP PART =================
+
+// holds the details of one vehicle
+struct VehicleData {
+    string type;
+    string company;
+    string model;
+    int year;
+    int extra;   // doors for car and  cc for bike and capacity for truck
+};
+
+// tax functions (they only use the input nd nothing else)
+double carTax(int doors) {
+    return 5000 + 500 * doors;
+}
+
+double bikeTax(int cc) {
+    return 20 * cc;
+}
+
+double truckTax(int capacity) {
+    return 100 * capacity;
+
+}
+
