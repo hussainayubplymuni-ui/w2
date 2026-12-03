@@ -3,6 +3,7 @@
 #include <vector>
 #include <algorithm>
 #include <numeric>
+#include <iterator>
 using namespace std;
 class Vehicle {
 private:
@@ -158,12 +159,6 @@ void runOOP() {
     cout << "\nTotal Tax: " << totalTax << endl;
 }
 
-int main() {
-    runOOP();
-    return 0;
-}
-
-
 
 
 // ================= FP PART =================
@@ -255,6 +250,12 @@ void runFP() {
     for (double t : bigTaxes) {
         cout << t << endl;
     }
+}
+
+int main() {
+    runOOP();
+    runFP();
+    return 0;
 }
 
 
