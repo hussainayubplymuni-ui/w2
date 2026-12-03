@@ -118,7 +118,7 @@ public:
     }
 };
 
-int main() {
+void runOOP() {
 
     Car car;
     Bike bike;
@@ -134,14 +134,14 @@ int main() {
 
     // Display vehicle information
     for (int i = 0; i < 3; i++) {
-        cout << "\n------ Vehicle Information ------\n";
+        cout << "\n------ Vehicle Information -------\n";
         vehicles[i]->display();
     }
 
     // Calculate individual and total tax
     double totalTax = 0;
 
-    cout << "\n------ Vehicle Tax Details ------\n";
+    cout << "\n-------Vehicle Tax Details ------\n";
 
     for (int i = 0; i < 3; i++) {
         double tax = vehicles[i]->calculateTax();
@@ -153,9 +153,9 @@ int main() {
     }
 
     cout << "\nTotal Tax: " << totalTax << endl;
-
-    return 0;
 }
 
-
-
+int main() {
+    runOOP();
+    return 0;
+}
