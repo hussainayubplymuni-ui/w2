@@ -188,3 +188,38 @@ double truckTax(int capacity) {
 
 }
 
+
+void runFP() {
+    vector<VehicleData> vehicles;
+    int count;
+
+    cout << "How many vehicles? ";
+    cin >> count;
+
+    // take input for each vehicle
+    for (int i = 0; i < count; i++) {
+        VehicleData v;
+
+        cout << "\nVehicle " << i + 1 << endl;
+        cout << "Type (Car/Bike/Truck): ";
+        cin >> v.type;
+        cout << "Company: ";
+        cin >> v.company;
+        cout << "Model: ";
+        cin >> v.model;
+        cout << "Year: ";
+        cin >> v.year;
+
+        // ask the right question for the type
+        if (v.type == "Car")
+            cout << "Number of doors: ";
+        else if (v.type == "Bike")
+            cout << "Engine cc: ";
+        else
+            cout << "Load capacity: ";
+
+        cin >> v.extra;
+        vehicles.push_back(v);
+    }
+
+
